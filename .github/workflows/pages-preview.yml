@@ -1,0 +1,78 @@
+# Purpose: draft previews on GitHub Pages while Cloudflare is not set up.
+# Builds main + every hero-* / change-* branch into ONE Pages site:
+#   https://<owner>.github.io/<repo>/            index of previews
+#   https://<owner>.github.io/<repo>/<branch>/   each branch
+# Runs from the default branch (required by the github-pages environment), triggered after the
+# per-branch `deploy` workflow finishes, on push to main, or manually.
+# One-time: repo Settings → Pages → Source: "GitHub Actions".
+name: pages-preview
+on:
+  workflow_run:
+    workflows: [deploy]
+    types: [completed]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-preview
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      REPO: ${{ github.event.repository.name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build each preview branch
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/site"; mkdir -p "$out"
+          branches=$(git branch -r --format='%(refname:lstrip=3)' | grep -E '^(main|hero-[a-z0-9-]+|change-[a-z0-9-]+|build)$' || true)
+          links=""
+          prev_pkg=""
+          for b in $branches; do
+            echo "::group::$b"
+            git checkout -q -f "origin/$b"
+            pkg=$(sha1sum package.json | cut -d' ' -f1)
+            if [ "$pkg" != "$prev_pkg" ]; then npm install --no-audit --no-fund; prev_pkg="$pkg"; fi
+            rm -rf dist
+            if BASE_PATH="/$REPO/$b/" SITE_URL="https://${{ github.repository_owner }}.github.io" npm run build; then
+              cp -r dist "$out/$b"
+              links="$links<li><a href=\"./$b/\">$b</a> <small>$(git log -1 --format='%h · %cr' "origin/$b")</small></li>"
+            else
+              links="$links<li>$b: <strong>build failed</strong></li>"
+            fi
+            echo "::endgroup::"
+          done
+          cat > "$out/index.html" <<HTML
+          <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+          <meta name="robots" content="noindex"><title>$REPO previews</title>
+          <body style="font:16px/1.6 system-ui;max-width:40rem;margin:3rem auto;padding:0 1rem">
+          <h1>$REPO: draft previews</h1><ul>$links</ul></body></html>
+          HTML
+          echo 'User-agent: *' > "$out/robots.txt"; echo 'Disallow: /' >> "$out/robots.txt"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
