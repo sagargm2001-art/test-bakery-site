@@ -1,0 +1,18 @@
+---
+// Purpose: sticky mobile WhatsApp order bar (below 48rem). Fixed, so no layout shift.
+const WA_NUMBER = '{{TODO: WhatsApp number}}';
+const href = `https://wa.me/${encodeURIComponent(WA_NUMBER)}`;
+---
+<div class="order-bar">
+  <a href={href} class="order-bar-link">Order on WhatsApp</a>
+</div>
+
+<style>
+  .order-bar { display: none; }
+  @media (max-width: 47.99rem) {
+    .order-bar { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; padding: var(--space-xs) var(--gutter); padding-bottom: calc(var(--space-xs) + env(safe-area-inset-bottom)); background: var(--color-bg); border-top: 2px solid var(--color-ink); }
+    .order-bar-link { display: flex; align-items: center; justify-content: center; min-height: 48px; border-radius: var(--radius-s); background: var(--color-ink); color: var(--color-surface); font-weight: 700; font-size: var(--step-0); text-decoration: none; transition: background var(--duration-fast) var(--ease-out); }
+    body { padding-bottom: calc(4.5rem + env(safe-area-inset-bottom)); }
+  }
+  @media (prefers-reduced-motion: reduce) { .order-bar-link { transition: none; } }
+</style>

@@ -2,6 +2,7 @@
 // Purpose: home page. Direction B (Order Chit): header + hero only; page-builder adds sections after approval.
 import Base from '../layouts/Base.astro';
 import HeroOrderChit from '../components/sections/HeroOrderChit.astro';
+import StickyOrderBar from '../components/sections/StickyOrderBar.astro';
 
 const business = 'Test Bakery';
 ---
@@ -16,4 +17,5 @@ const business = 'Test Bakery';
     </div>
   </header>
   <HeroOrderChit />
+  <StickyOrderBar />
 </Base>
