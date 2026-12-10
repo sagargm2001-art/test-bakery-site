@@ -5,7 +5,7 @@ interface Props { waHref: string }
 const { waHref } = Astro.props;
 ---
 <section aria-labelledby="hero-title" class="hero">
-  <!-- PLACEHOLDER: replace with <img src="/hero.avif" width height fetchpriority="high" alt="..."> of a real bake -->
+  <!-- PLACEHOLDER: replace with astro:assets <Picture> (avif/webp, widths, fetchpriority=high, loading=eager) of a real bake -->
   <div class="hero__photo" role="img" aria-label="Placeholder for a low-key photo of a fresh bake"></div>
   <p class="hero__todo">TODO: real low-key hero photo</p>
   <p class="hero__caption">{'{{TODO: item}}, baked {{TODO: day/time if true}}'}</p>
@@ -22,21 +22,18 @@ const { waHref } = Astro.props;
   .hero { position: relative; isolation: isolate; min-height: min(100svh, 52rem); display: flex; align-items: flex-end; overflow: hidden; }
   .hero__photo {
     position: absolute; inset: 0; z-index: -1;
-    background:
-      radial-gradient(ellipse 60% 55% at 78% 30%, rgb(239 162 58 / 0.45), transparent 70%),
-      radial-gradient(ellipse 90% 70% at 85% 20%, #5a2f17, transparent 75%),
-      var(--color-bg);
+    background: var(--color-bg);
     animation: warm-up 1.2s var(--ease-out) both;
   }
-  .hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top right, var(--color-bg) 25%, transparent 70%); }
-  .hero__todo { position: absolute; top: var(--space-xl); left: var(--gutter); margin: 0; padding: 2px 8px; font-size: var(--step--1); font-weight: 600; background: var(--color-accent); color: var(--color-accent-ink); border-radius: var(--radius-s); }
-  .hero__caption { position: absolute; top: var(--space-xl); right: var(--gutter); margin: 0; max-width: 16rem; text-align: right; font-size: var(--step--1); color: var(--color-muted); }
+  .hero__todo { position: absolute; top: calc(var(--space-xl) + var(--space-l) + 3rem); left: var(--gutter); margin: 0; padding: var(--space-2xs) var(--space-xs); font-size: var(--step--1); font-weight: 600; background: var(--color-accent); color: var(--color-accent-ink); border-radius: var(--radius-s); }
+  .hero__caption { position: absolute; top: calc(var(--space-xl) + var(--space-l) + 3rem); right: var(--gutter); margin: 0; max-width: 16rem; text-align: right; font-size: var(--step--1); color: var(--color-muted); }
   .hero__body { width: 100%; max-width: 72rem; margin-inline: auto; padding: var(--space-2xl) var(--gutter) var(--space-xl); }
   h1 { font-size: var(--step-5); max-width: 12ch; color: var(--color-ink); }
   .hero__rule { width: 4rem; height: 2px; margin: var(--space-m) 0 var(--space-s); border: 0; background: var(--color-accent); }
   .hero__lede { max-width: 38ch; color: var(--color-muted); font-size: var(--step-1); margin: 0 0 var(--space-m); }
-  .hero__cta { display: inline-flex; align-items: center; min-height: 3rem; padding: 0.75rem 1.5rem; background: var(--color-accent); color: var(--color-accent-ink); font-weight: 600; text-decoration: none; border-radius: var(--radius-s); transition: filter var(--duration-fast) var(--ease-out); }
+  .hero__cta { display: inline-flex; align-items: center; min-height: 3rem; padding: var(--space-xs) var(--space-m); background: var(--color-accent); color: var(--color-accent-ink); font-weight: 600; text-decoration: none; border-radius: var(--radius-s); transition: filter var(--duration-fast) var(--ease-out); }
   .hero__cta:hover { filter: brightness(1.1); }
   @keyframes warm-up { from { filter: brightness(0.85); } to { filter: brightness(1); } }
   @media (max-width: 640px) { .hero { min-height: 100svh; } .hero__caption { display: none; } }
+  @media (max-width: 47.99rem) { .hero__body { padding-bottom: calc(var(--space-xl) + 4rem + env(safe-area-inset-bottom)); } }
 </style>
