@@ -126,3 +126,65 @@ Reviewed against: `docs/directions.md`, `clients/test-bakery/spec.json`, `.claud
 - B: the `dd` squeeze at 360px (expected to be broken); the stamp overlapping the slip title; the tilt at 768px; where the stub CTA lands.
 - C: the TODO label and caption overlapping the header; caption contrast over the glow (moot if fix 1 is applied); the CTA in view at 360×640.
 - All: Lighthouse mobile scores, LCP and CLS with CDN fonts; axe `color-contrast` (A) and `aria-prohibited-attr` (A).
+
+---
+
+## Round 2 (final, after fix commits)
+
+Reviewed from code only: `git show HEAD` on `hero-a` (d1aa4b7), `hero-b` (7357743) and `hero-c` (a976ca3), plus the new `StickyOrderBar.astro` in each. CI builds green. No screenshots, Lighthouse or axe runs. Contrast is recomputed from the token hex values. Accepted limitation, not scored: fonts still load from Google Fonts. Self-hosting is deferred to the build stage. Shared issue 3 (`/og.png`) is still open and is a ship-stage item.
+
+**Verdict rule for this round.** READY means the variant can be shown at Gate 1 as it is. BLOCKED would mean something on screen misleads the client. Nothing below reaches that bar. The residual issues must be fixed at stage 8 (lock system) on whichever variant wins.
+
+| Variant | Slop score | Round-1 fixes | Sticky bar | Final |
+|---|---|---|---|---|
+| A Butter Paper | 0 | 3/3 landed (1 small regression) | OK | **READY** |
+| B Order Chit | 0 | 2.5/3 landed | body offset broken | **READY** (fix before lock) |
+| C Oven Light | 0 (was 15) | 3/3 landed | OK | **READY** |
+
+### Sticky order bar: checks common to all three
+- Tap target: the link is ≥ 48px high and full width in all three (A `min-height: 48px`, B `48px`, C `3rem`). Pass.
+- Fixed position, `display: none` at 48rem and wider, and nothing animates in. It causes no CLS. Pass.
+- Reduced motion: the only motion is a hover transition, which is covered by a local rule and the global rule. Pass.
+- Safe area: `env(safe-area-inset-bottom)` is used for padding, but `Base.astro:21` has no `viewport-fit=cover`, so the env value is 0 and has no effect. This is harmless because iOS keeps the layout viewport clear of the home indicator. Add `viewport-fit=cover` at build stage only if the bar should sit flush to the bottom edge.
+- Placeholder `wa.me/{{TODO}}` links are the same as round 1 and intentionally do nothing.
+
+### Variant A: Butter Paper (`hero-a`, d1aa4b7)
+**Slop 0/100. READY.**
+- Fix 1 landed. `--color-support` is now `#435C2D`. support/surface is 5.40 (was 4.33) and support/bg is 6.48. The AA failure is gone.
+- Fix 2 landed with a regression that came from my own round-1 suggestion. `<aside class="tag" aria-label>` now sits inside `figure` → `section[aria-labelledby]` (a region landmark) → `main`. axe's best-practice rule `landmark-complementary-is-top-level` will flag it in `npm run qa`. It does not affect the Gate 1 visual. **Fix:** `HeroSplit.astro:19` change it back to a plain `<div class="tag">` with no `aria-label`. The visible "Today's batch" text is enough.
+- Fix 3 landed as a bottom bar instead of a sticky header. The bar reuses `.wa-btn` (button text on accent is 5.95, focus ring accent/bg is 5.32), and `body` padding is reserved in a global style, so the end of the page stays reachable. The hero CTA lands at about 450px on a 360×640 viewport and the bar top is at about 566px, so they don't overlap **[visual]**.
+- Note: at 360px, three identical "Order on WhatsApp" buttons (header, hero, bar) can be on screen at once. They go to the same destination, so this is not an a11y failure. At build stage, consider hiding the header button below 48rem.
+
+### Variant B: Order Chit (`hero-b`, 7357743)
+**Slop 0/100. READY. The residual issues are layout and consistency defects, not misleading content.**
+- Fix 1 (360px slip) landed. Below 40rem the fields are single column with `padding-right: 0`, and the stamp shrank to `--step-0`. The squeezed `dd` columns are gone.
+- Fix 2 (invented fact) landed. "Eggless" is removed from the fields, the prefill (server-side and in the script) and the stamp. The stamp now reads `{{TODO: lead time}} days notice`. No invented facts remain.
+- Fix 3 mostly landed:
+  - Done: below 56rem, `.chit-copy { display: contents }` plus `order` puts the slip straight after the H1, and the picks now follow the slip. By my estimate the stub CTA ends at about 600px on a 360×640 viewport. That puts it just under the sticky bar's top edge (about 566px). Either way, a WhatsApp CTA is visible above the fold **[visual]**.
+  - **Not done:** the header link (`src/pages/index.astro:16`) still reads "Order on WhatsApp" but goes to `#chit-cta`. On mobile that link and the bar now share a label but go to different places (WCAG 3.2.4 consistent identification).
+- **New defect: the bar's body offset is dead code.** `StickyOrderBar.astro:15` puts `body { padding-bottom }` inside a **scoped** `<style>`. Astro compiles that to `body[data-astro-cid-…]`, which never matches. Because the hero is the last thing on the page, when you scroll to the bottom the bar (about 74px) covers the lower part of the `.chit-picks` buttons. Hero padding below them is only 48px. **Fix:** change `<style>` to `<style is:global>`, as A does, or wrap only the body rule in `:global(body)`.
+- Minor issues:
+  - The bar links to bare `wa.me` with no prefill, so it skips the slip that is the whole idea of B. Pass it the slip's `href` and let the picker script update `.order-bar-link` too.
+  - `WA_NUMBER` is duplicated in `StickyOrderBar.astro:3`. Pass it as a prop.
+  - The H1 drops to `--step-3` (about 28px) on mobile, which weakens the poster headline. Check at 360px whether `--step-4` still keeps the stub in view.
+- Contrast: the bar is paper on carbon at 16.62, and the focus ring (stamp red on marigold) is 3.21, which just passes. Marigold is still the global `--color-bg`. That is a lock-stage item from round 1 and does not affect the hero-only Gate 1.
+
+### Variant C: Oven Light (`hero-c`, a976ca3)
+**Slop 0/100 (was 15). READY.**
+- Fix 1 landed. The radial glows and the `::after` scrim are gone, and the placeholder is a flat `var(--color-bg)` cocoa block with the amber TODO label. The ban-list hit is removed, and the caption contrast risk with it (flour on cocoa is now a flat 8.8).
+- Fix 2 landed. The TODO label and caption now sit at `calc(space-xl + space-l + 3rem)`. That is about 128px at 360px and about 152px at 1440px, which clears the header (about 80–84px tall).
+- Fix 3 landed. The header CTA now has an amber fill (cocoa on amber is 8.37). `#5a2f17` and the px paddings are now tokens. The `<Picture>` comment is updated.
+- Sticky bar:
+  - It has an amber fill on a cocoa bar (8.37), and the focus ring (amber on cocoa) is 8.37.
+  - `.hero__body` gets `calc(space-xl + 4rem + safe-area)` of extra bottom padding below 48rem, so the hero CTA sits at about 480–528px, clear of the bar (top at about 567px) **[visual]**.
+  - There is no `body` padding. That is fine while the hero is the only section, but page-builder must add it, or copy A's global rule, once sections follow.
+- Residual issues, all minor:
+  - The `warm-up` brightness animation now runs on a near-black flat block, so it is effectively invisible and is motion without a job. Remove it until a photo exists.
+  - `1.2s` is still a hard-coded duration. Use a token.
+  - The Gate 1 risk that the direction itself flags still applies: with a flat cocoa block, the client is judging type and colour only, not the photographic mood the concept depends on. Tell the client this when presenting.
+
+### Things to check by eye on a phone (none can be verified from code)
+- A: the header fits at 360px, Fraunces SOFT/WONK renders (not Georgia), and the tag pivot looks like it hangs from the hole.
+- B: the stub CTA versus the bar's top edge, the stamp overlapping the slip title, and (after scrolling to the bottom) whether the bar hides the item picks.
+- C: the hero CTA sits clear of the bar, and the TODO label is clear of the header.
+- All: on iPhone, the bar clears the home indicator and the bottom toolbar while the toolbar collapses and expands, and the bar disappears at tablet width (768px and up).
