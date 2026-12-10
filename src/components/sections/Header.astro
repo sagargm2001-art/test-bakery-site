@@ -1,0 +1,9 @@
+---
+// Purpose: site header with brand and one WhatsApp action.
+interface Props { business: string; waHref: string; }
+const { business, waHref } = Astro.props;
+---
+<header class="mx-auto flex max-w-6xl items-center justify-between gap-[var(--space-s)] px-[var(--gutter)] py-[var(--space-s)]">
+  <a href="/" class="font-display text-step-1 font-bold">{business}</a>
+  <a href={waHref} class="wa-btn wa-btn--small">Order on WhatsApp</a>
+</header>

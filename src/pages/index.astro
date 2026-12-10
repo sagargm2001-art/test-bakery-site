@@ -1,20 +1,29 @@
 ---
-// Purpose: home page. Starts as a neutral placeholder; hero-builder replaces the hero per direction
-// on branches hero-a / hero-b / hero-c, and page-builder adds sections after approval.
+// Purpose: home page. Direction A "Butter Paper": header + hero only. Business facts are TODO placeholders.
 import Base from '../layouts/Base.astro';
+import Header from '../components/sections/Header.astro';
+import HeroSplit from '../components/sections/HeroSplit.astro';
 
 const business = 'Test Bakery';
+const waNumber = '{{TODO: WhatsApp number, digits only}}';
+const waText = encodeURIComponent('Hi! I would like to order {{TODO: item}} for {{TODO: day}}.');
+const waHref = `https://wa.me/${waNumber}?text=${waText}`;
 ---
-<Base title={`${business}`} description="Handmade bakes from a small Pune bakery. Order on WhatsApp.">
-  <header slot="header" class="mx-auto flex max-w-6xl items-center justify-between px-[var(--gutter)] py-[var(--space-s)]">
-    <a href="/" class="font-display text-step-1 font-semibold">{business}</a>
-  </header>
-
-  <section aria-labelledby="hero-title" class="mx-auto max-w-6xl px-[var(--gutter)] py-[var(--space-2xl)]">
-    <p class="text-step--1 uppercase tracking-widest text-muted">Placeholder: hero not built yet</p>
-    <h1 id="hero-title" class="mt-[var(--space-s)] max-w-[18ch] text-step-5">{business}</h1>
-    <p class="mt-[var(--space-m)] max-w-[60ch] text-step-1 text-muted">
-      This page is replaced by the hero-builder from the approved art direction.
-    </p>
-  </section>
+<Base title={business} description="Handmade bakes from a small Pune bakery. Order on WhatsApp.">
+  <Fragment slot="head">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&family=Fraunces:opsz,wght,SOFT,WONK@9..144,700,100,1&display=swap"
+    />
+  </Fragment>
+  <Header slot="header" business={business} waHref={waHref} />
+  <HeroSplit waHref={waHref} />
 </Base>
+
+<style is:global>
+  .wa-btn { display: inline-flex; align-items: center; min-height: 48px; padding: var(--space-xs) var(--space-m); background: var(--color-accent); color: var(--color-accent-ink); font-weight: 700; font-size: var(--step-0); border-radius: var(--radius-s); text-decoration: none; transition: transform var(--duration-fast) var(--ease-out); }
+  .wa-btn:hover { transform: translateY(-2px); }
+  .wa-btn--small { padding-inline: var(--space-s); font-size: var(--step--1); }
+</style>

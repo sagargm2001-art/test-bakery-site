@@ -3,17 +3,18 @@
    Placeholder values below are deliberately neutral and MUST be replaced. */
 :root {
   /* Colour roles */
-  --color-bg: #f6f3ee;
-  --color-surface: #ffffff;
-  --color-ink: #1c1a17;
-  --color-muted: #5f5a52;
-  --color-accent: #b4441f;
-  --color-accent-ink: #ffffff;
-  --color-line: #d9d3c9;
+  --color-bg: #F6EEDC; /* butter paper */
+  --color-surface: #EAD9BC; /* biscuit */
+  --color-ink: #2B1D14; /* burnt crust */
+  --color-muted: #5A4434;
+  --color-accent: #A8401F; /* jam-tart red */
+  --color-support: #4F6B3A; /* curry-leaf green */
+  --color-accent-ink: #FFFBF3;
+  --color-line: #CDBA97;
 
   /* Type families */
-  --font-display: ui-serif, Georgia, serif;
-  --font-body: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-body: 'Atkinson Hyperlegible Next', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   /* Fluid type scale (360px → 1440px) */
   --step--1: clamp(0.83rem, 0.80rem + 0.15vw, 0.94rem);
