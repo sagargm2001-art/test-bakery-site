@@ -1,12 +1,12 @@
-# AGENTS.md — {{BUSINESS_NAME}} website
+# AGENTS.md — Test Bakery website
 
 For AI agents. Built and maintained by Sagar's agency factory (`sagargm2001-art/agency-factory`).
 
 ## About
-{{BUSINESS_SUMMARY}}
+Small bakery (handmade baked goods) in Pune, Maharashtra, India. Get customers in Pune to place bakery orders over WhatsApp. Voice: Warm, handmade, friendly, personal; small-batch and baked-with-care.
 
-- Slug: `test-bakery` · Profile: `{{PROFILE}}` · Modifiers: `{{MODIFIERS}}`
-- Goal: {{GOAL}} · Primary CTA: {{PRIMARY_CTA}} · Languages: {{LANGUAGES}}
+- Slug: `test-bakery` · Profile: `local-leadgen` · Modifiers: `none`
+- Goal: Get customers in Pune to place bakery orders over WhatsApp · Primary CTA: Order on WhatsApp · Languages: en
 
 ## Required reading before any change
 1. `docs/decisions.md`: client-approved decisions. These win over everything.

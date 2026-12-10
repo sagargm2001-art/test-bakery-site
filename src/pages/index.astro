@@ -3,9 +3,9 @@
 // on branches hero-a / hero-b / hero-c, and page-builder adds sections after approval.
 import Base from '../layouts/Base.astro';
 
-const business = '{{BUSINESS_NAME}}';
+const business = 'Test Bakery';
 ---
-<Base title={`${business}`} description="{{META_DESCRIPTION}}">
+<Base title={`${business}`} description="Handmade bakes from a small Pune bakery. Order on WhatsApp.">
   <header slot="header" class="mx-auto flex max-w-6xl items-center justify-between px-[var(--gutter)] py-[var(--space-s)]">
     <a href="/" class="font-display text-step-1 font-semibold">{business}</a>
   </header>
