@@ -1,0 +1,20 @@
+---
+// Purpose: home page. Starts as a neutral placeholder; hero-builder replaces the hero per direction
+// on branches hero-a / hero-b / hero-c, and page-builder adds sections after approval.
+import Base from '../layouts/Base.astro';
+
+const business = '{{BUSINESS_NAME}}';
+---
+<Base title={`${business}`} description="{{META_DESCRIPTION}}">
+  <header slot="header" class="mx-auto flex max-w-6xl items-center justify-between px-[var(--gutter)] py-[var(--space-s)]">
+    <a href="/" class="font-display text-step-1 font-semibold">{business}</a>
+  </header>
+
+  <section aria-labelledby="hero-title" class="mx-auto max-w-6xl px-[var(--gutter)] py-[var(--space-2xl)]">
+    <p class="text-step--1 uppercase tracking-widest text-muted">Placeholder: hero not built yet</p>
+    <h1 id="hero-title" class="mt-[var(--space-s)] max-w-[18ch] text-step-5">{business}</h1>
+    <p class="mt-[var(--space-m)] max-w-[60ch] text-step-1 text-muted">
+      This page is replaced by the hero-builder from the approved art direction.
+    </p>
+  </section>
+</Base>
