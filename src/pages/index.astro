@@ -17,7 +17,7 @@ const waHref = `https://wa.me/${encodeURIComponent(waNumber)}?text=${encodeURICo
 
   <header slot="header" class="absolute inset-x-0 top-0 z-10">
     <div class="mx-auto flex max-w-6xl items-center justify-between px-[var(--gutter)] py-[var(--space-s)]">
-      <a href="/" class="font-display text-step-1">{business}</a>
+      <a href={import.meta.env.BASE_URL} class="font-display text-step-1">{business}</a>
       <a href={waHref} class="inline-flex min-h-12 items-center rounded-[var(--radius-s)] border border-line px-4 text-step--1 font-semibold text-ink">Order on WhatsApp</a>
     </div>
   </header>
