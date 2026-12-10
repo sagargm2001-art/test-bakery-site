@@ -3,6 +3,7 @@
 import Base from '../layouts/Base.astro';
 import Header from '../components/sections/Header.astro';
 import HeroSplit from '../components/sections/HeroSplit.astro';
+import StickyOrderBar from '../components/sections/StickyOrderBar.astro';
 
 const business = 'Test Bakery';
 const waNumber = '{{TODO: WhatsApp number, digits only}}';
@@ -20,6 +21,7 @@ const waHref = `https://wa.me/${waNumber}?text=${waText}`;
   </Fragment>
   <Header slot="header" business={business} waHref={waHref} />
   <HeroSplit waHref={waHref} />
+  <StickyOrderBar waHref={waHref} />
 </Base>
 
 <style is:global>
