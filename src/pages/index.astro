@@ -11,7 +11,7 @@ const business = 'Test Bakery';
   <link slot="head" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Kalam:wght@400;700&display=swap" />
   <header slot="header" style="background: var(--color-bg); color: var(--color-ink); border-bottom: 2px solid var(--color-ink);">
     <div class="mx-auto flex max-w-6xl items-center justify-between gap-[var(--space-s)] px-[var(--gutter)] py-[var(--space-xs)]">
-      <a href="/" class="font-display text-step-1 font-extrabold uppercase tracking-wide" style="font-stretch: 75%">{business}</a>
+      <a href={import.meta.env.BASE_URL} class="font-display text-step-1 font-extrabold uppercase tracking-wide" style="font-stretch: 75%">{business}</a>
       <a href="#chit-cta" class="inline-flex min-h-12 items-center rounded-[var(--radius-s)] px-[var(--space-s)] text-step--1 font-bold" style="background: var(--color-ink); color: var(--color-surface)">Order on WhatsApp</a>
     </div>
   </header>
