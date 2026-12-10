@@ -1,20 +1,26 @@
 ---
-// Purpose: home page. Starts as a neutral placeholder; hero-builder replaces the hero per direction
-// on branches hero-a / hero-b / hero-c, and page-builder adds sections after approval.
+// Purpose: home page, direction C (Oven Light): header + hero only.
 import Base from '../layouts/Base.astro';
+import HeroOvenLight from '../components/sections/HeroOvenLight.astro';
 
 const business = 'Test Bakery';
+const waNumber = '{{TODO: WhatsApp number, digits only}}';
+const waText = 'Hi! I would like to order: {{TODO: item}} for {{TODO: day}}.';
+const waHref = `https://wa.me/${encodeURIComponent(waNumber)}?text=${encodeURIComponent(waText)}`;
 ---
-<Base title={`${business}`} description="Handmade bakes from a small Pune bakery. Order on WhatsApp.">
-  <header slot="header" class="mx-auto flex max-w-6xl items-center justify-between px-[var(--gutter)] py-[var(--space-s)]">
-    <a href="/" class="font-display text-step-1 font-semibold">{business}</a>
+<Base title={business} description="Handmade bakes from a small Pune bakery. Order on WhatsApp.">
+  <Fragment slot="head">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Instrument+Sans:wght@400;600&display=swap" />
+  </Fragment>
+
+  <header slot="header" class="absolute inset-x-0 top-0 z-10">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-[var(--gutter)] py-[var(--space-s)]">
+      <a href="/" class="font-display text-step-1">{business}</a>
+      <a href={waHref} class="inline-flex min-h-12 items-center rounded-[var(--radius-s)] border border-line px-4 text-step--1 font-semibold text-ink">Order on WhatsApp</a>
+    </div>
   </header>
 
-  <section aria-labelledby="hero-title" class="mx-auto max-w-6xl px-[var(--gutter)] py-[var(--space-2xl)]">
-    <p class="text-step--1 uppercase tracking-widest text-muted">Placeholder: hero not built yet</p>
-    <h1 id="hero-title" class="mt-[var(--space-s)] max-w-[18ch] text-step-5">{business}</h1>
-    <p class="mt-[var(--space-m)] max-w-[60ch] text-step-1 text-muted">
-      This page is replaced by the hero-builder from the approved art direction.
-    </p>
-  </section>
+  <HeroOvenLight waHref={waHref} />
 </Base>

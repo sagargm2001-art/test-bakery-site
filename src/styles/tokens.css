@@ -1,19 +1,19 @@
 /* Design tokens: the single source of visual truth for this site.
    hero-builder fills these from the chosen direction; everything else references them.
-   Placeholder values below are deliberately neutral and MUST be replaced. */
+   Direction C: Oven Light (dark cocoa + ember amber). */
 :root {
   /* Colour roles */
-  --color-bg: #f6f3ee;
-  --color-surface: #ffffff;
-  --color-ink: #1c1a17;
-  --color-muted: #5f5a52;
-  --color-accent: #b4441f;
-  --color-accent-ink: #ffffff;
-  --color-line: #d9d3c9;
+  --color-bg: #22150f;
+  --color-surface: #3a2519;
+  --color-ink: #f5e8d4;
+  --color-muted: #c9b391;
+  --color-accent: #efa23a;
+  --color-accent-ink: #22150f;
+  --color-line: #5b4130;
 
   /* Type families */
-  --font-display: ui-serif, Georgia, serif;
-  --font-body: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Gloock', 'Didot', Georgia, serif;
+  --font-body: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   /* Fluid type scale (360px → 1440px) */
   --step--1: clamp(0.83rem, 0.80rem + 0.15vw, 0.94rem);
