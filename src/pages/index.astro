@@ -1,20 +1,19 @@
 ---
-// Purpose: home page. Starts as a neutral placeholder; hero-builder replaces the hero per direction
-// on branches hero-a / hero-b / hero-c, and page-builder adds sections after approval.
+// Purpose: home page. Direction B (Order Chit): header + hero only; page-builder adds sections after approval.
 import Base from '../layouts/Base.astro';
+import HeroOrderChit from '../components/sections/HeroOrderChit.astro';
 
 const business = 'Test Bakery';
 ---
-<Base title={`${business}`} description="Handmade bakes from a small Pune bakery. Order on WhatsApp.">
-  <header slot="header" class="mx-auto flex max-w-6xl items-center justify-between px-[var(--gutter)] py-[var(--space-s)]">
-    <a href="/" class="font-display text-step-1 font-semibold">{business}</a>
+<Base title={`${business}, Pune`} description="Handmade bakes from a small Pune bakery. Fill the order slip and send it on WhatsApp.">
+  <link slot="head" rel="preconnect" href="https://fonts.googleapis.com" />
+  <link slot="head" rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link slot="head" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Kalam:wght@400;700&display=swap" />
+  <header slot="header" style="background: var(--color-bg); color: var(--color-ink); border-bottom: 2px solid var(--color-ink);">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-[var(--space-s)] px-[var(--gutter)] py-[var(--space-xs)]">
+      <a href="/" class="font-display text-step-1 font-extrabold uppercase tracking-wide" style="font-stretch: 75%">{business}</a>
+      <a href="#chit-cta" class="inline-flex min-h-12 items-center rounded-[var(--radius-s)] px-[var(--space-s)] text-step--1 font-bold" style="background: var(--color-ink); color: var(--color-surface)">Order on WhatsApp</a>
+    </div>
   </header>
-
-  <section aria-labelledby="hero-title" class="mx-auto max-w-6xl px-[var(--gutter)] py-[var(--space-2xl)]">
-    <p class="text-step--1 uppercase tracking-widest text-muted">Placeholder: hero not built yet</p>
-    <h1 id="hero-title" class="mt-[var(--space-s)] max-w-[18ch] text-step-5">{business}</h1>
-    <p class="mt-[var(--space-m)] max-w-[60ch] text-step-1 text-muted">
-      This page is replaced by the hero-builder from the approved art direction.
-    </p>
-  </section>
+  <HeroOrderChit />
 </Base>

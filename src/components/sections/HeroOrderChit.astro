@@ -1,0 +1,89 @@
+---
+// Purpose: hero-order-chit. A tilted order slip whose tear-off stub is the WhatsApp CTA.
+// Works without JS (default prefilled message); JS only swaps the handwritten item line.
+const WA_NUMBER = '{{TODO: WhatsApp number with country code}}';
+const items = ['{{TODO: item 1}}', '{{TODO: item 2}}', '{{TODO: item 3}}'];
+const fields = {
+  whom: '{{TODO: example, e.g. name or occasion}}',
+  day: '{{TODO: example date}}',
+  eggless: 'Yes',
+};
+const buildText = (item: string) =>
+  `Hi! I'd like to order:\nItem: ${item}\nFor: ${fields.whom}\nDay: ${fields.day}\nEggless: ${fields.eggless}`;
+const href = `https://wa.me/${encodeURIComponent(WA_NUMBER)}?text=${encodeURIComponent(buildText(items[0]))}`;
+---
+<section aria-labelledby="hero-title" class="chit-hero" data-wa={WA_NUMBER}>
+  <div class="chit-wrap">
+    <div class="chit-copy">
+      <p class="chit-kicker">Small-batch bakery, {'{{TODO: area}}'}, Pune</p>
+      <h1 id="hero-title">Say what you want. We'll bake it.</h1>
+      <p class="chit-lede">Pick a bake, fill the slip, send it on WhatsApp. {'{{TODO: lead time}}'} days' notice for custom orders.</p>
+      <div class="chit-picks" role="group" aria-label="Choose an item for your slip">
+        {items.map((it, i) => (
+          <button type="button" class="chit-pick" data-item={it} aria-pressed={i === 0 ? 'true' : 'false'}>{it}</button>
+        ))}
+      </div>
+    </div>
+
+    <div class="chit-slip-wrap">
+      <div class="chit-slip">
+        <p class="chit-slip-title">ORDER SLIP</p>
+        <dl class="chit-fields">
+          <div><dt>Item</dt><dd id="chit-item" aria-live="polite">{items[0]}</dd></div>
+          <div><dt>For whom</dt><dd>{fields.whom}</dd></div>
+          <div><dt>Which day</dt><dd>{fields.day}</dd></div>
+          <div><dt>Eggless?</dt><dd>{fields.eggless}</dd></div>
+        </dl>
+        <p class="chit-stamp" aria-hidden="true">Eggless OK</p>
+        <a id="chit-cta" class="chit-stub" href={href}>Send this order on WhatsApp</a>
+      </div>
+      <p class="chit-ph">Placeholder: product photo slot, {'{{TODO: real photo}}'}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .chit-hero { background: var(--color-bg); color: var(--color-ink); padding: var(--space-l) 0 var(--space-xl); overflow-x: clip; }
+  .chit-wrap { max-width: 72rem; margin: 0 auto; padding: 0 var(--gutter); display: grid; gap: var(--space-l); align-items: center; }
+  @media (min-width: 56rem) { .chit-wrap { grid-template-columns: 1fr 1.5fr; gap: var(--space-xl); } .chit-copy { position: relative; z-index: 2; margin-right: calc(-1 * var(--space-xl)); } }
+  .chit-kicker { font-size: var(--step--1); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
+  .chit-hero h1 { font-size: var(--step-5); font-weight: 800; font-stretch: 75%; line-height: 1; margin-top: var(--space-xs); max-width: 12ch; text-transform: uppercase; }
+  .chit-lede { margin-top: var(--space-s); font-size: var(--step-1); max-width: 40ch; }
+  .chit-picks { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-top: var(--space-m); }
+  .chit-pick { min-height: 48px; padding: 0 var(--space-s); border: 2px solid var(--color-ink); border-radius: var(--radius-s); background: transparent; color: var(--color-ink); font: inherit; font-weight: 600; cursor: pointer; transition: background var(--duration-fast) var(--ease-out); }
+  .chit-pick[aria-pressed='true'] { background: var(--color-ink); color: var(--color-surface); }
+  .chit-slip-wrap { position: relative; }
+  .chit-slip { position: relative; background: var(--color-surface); color: var(--color-ink); border: 2px solid var(--color-ink); border-radius: var(--radius-s); padding: var(--space-m); box-shadow: 6px 6px 0 var(--color-ink); }
+  @media (min-width: 40rem) { .chit-slip { transform: rotate(var(--slip-tilt)); } }
+  .chit-slip-title { font-weight: 800; font-stretch: 75%; letter-spacing: 0.12em; font-size: var(--step-0); border-bottom: 2px dashed var(--color-ink); padding-bottom: var(--space-2xs); }
+  .chit-fields { margin-top: var(--space-s); display: grid; gap: var(--space-xs); padding-right: 6.5rem; }
+  .chit-fields div { display: grid; grid-template-columns: 7rem 1fr; align-items: baseline; border-bottom: 1px solid var(--color-ink); }
+  .chit-fields dt { font-size: var(--step--1); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+  .chit-fields dd { font-family: var(--font-hand); font-size: var(--step-1); color: var(--color-fill); line-height: 1.4; overflow-wrap: anywhere; }
+  .chit-stamp { position: absolute; top: calc(-1 * var(--space-s)); right: var(--space-s); transform: rotate(8deg); border: 3px solid var(--color-accent); color: var(--color-accent); background: var(--color-surface); border-radius: var(--radius-s); padding: 0.1em 0.5em; font-weight: 800; font-stretch: 75%; font-size: var(--step-2); text-transform: uppercase; letter-spacing: 0.06em; animation: thunk var(--duration-stamp) var(--ease-out) 1 both; }
+  @keyframes thunk { from { transform: rotate(8deg) scale(1.15); opacity: 0.6; } 60% { transform: rotate(8deg) scale(0.97); opacity: 1; } to { transform: rotate(8deg) scale(1); opacity: 1; } }
+  .chit-stub { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 56px; margin-top: var(--space-m); padding: var(--space-xs) var(--space-s); background: var(--color-ink); color: var(--color-surface); border-radius: var(--radius-s); font-weight: 700; font-size: var(--step-1); text-decoration: none; outline-offset: 4px; position: relative; }
+  .chit-stub::before { content: ''; position: absolute; left: 0; right: 0; top: calc(-1 * var(--space-s) / 2); border-top: 2px dashed var(--color-ink); }
+  .chit-ph { margin-top: var(--space-s); font-size: var(--step--1); font-weight: 600; border: 2px dashed var(--color-ink); padding: var(--space-xs); max-width: 22rem; }
+  @media (prefers-reduced-motion: reduce) { .chit-stamp { animation: none; } }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('.chit-hero');
+  if (root) {
+    const num = root.dataset.wa ?? '';
+    const out = root.querySelector<HTMLElement>('#chit-item');
+    const cta = root.querySelector<HTMLAnchorElement>('#chit-cta');
+    const rows = root.querySelectorAll<HTMLElement>('.chit-fields dd');
+    const picks = root.querySelectorAll<HTMLButtonElement>('.chit-pick');
+    picks.forEach((b) => b.addEventListener('click', () => {
+      const item = b.dataset.item ?? '';
+      picks.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+      if (out) out.textContent = item;
+      if (cta) {
+        const text = `Hi! I'd like to order:\nItem: ${item}\nFor: ${rows[1]?.textContent}\nDay: ${rows[2]?.textContent}\nEggless: ${rows[3]?.textContent}`;
+        cta.href = `https://wa.me/${encodeURIComponent(num)}?text=${encodeURIComponent(text)}`;
+      }
+    }));
+  }
+</script>

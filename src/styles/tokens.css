@@ -3,17 +3,19 @@
    Placeholder values below are deliberately neutral and MUST be replaced. */
 :root {
   /* Colour roles */
-  --color-bg: #f6f3ee;
-  --color-surface: #ffffff;
-  --color-ink: #1c1a17;
-  --color-muted: #5f5a52;
-  --color-accent: #b4441f;
-  --color-accent-ink: #ffffff;
-  --color-line: #d9d3c9;
+  --color-bg: #f2b33d; /* marigold: hero band and dividers only */
+  --color-surface: #fffaf0; /* chit paper */
+  --color-ink: #1e1a16; /* carbon */
+  --color-muted: #4a4036; /* ink/surface 9+ */
+  --color-accent: #b8321f; /* stamp red: on paper only, or large bold graphic */
+  --color-accent-ink: #fffaf0;
+  --color-line: #1e1a16;
+  --color-fill: #2f4f7a; /* carbon-copy blue: handwritten fill-ins only */
 
   /* Type families */
-  --font-display: ui-serif, Georgia, serif;
-  --font-body: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Bricolage Grotesque', 'Arial Narrow', system-ui, sans-serif;
+  --font-hand: 'Kalam', 'Comic Neue', cursive;
+  --font-body: 'Bricolage Grotesque', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   /* Fluid type scale (360px → 1440px) */
   --step--1: clamp(0.83rem, 0.80rem + 0.15vw, 0.94rem);
@@ -35,8 +37,10 @@
   --gutter: var(--space-m);
 
   /* Shape & motion */
-  --radius-s: 4px;
-  --radius-m: 10px;
+  --radius-s: 3px;
+  --radius-m: 6px;
+  --slip-tilt: -3deg;
+  --duration-stamp: 180ms;
   --duration-fast: 160ms;
   --duration-base: 320ms;
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
